@@ -234,13 +234,13 @@
 
 | Key | Stability | [Requirement Level](https://opentelemetry.io/docs/specs/semconv/general/attribute-requirement-level/) | Value Type | Description | Example Values |
 | --- | --- | --- | --- | --- | --- |
-| [`webitel.dcctl.operation.mode`](https://github.com/webitel/opentelemetry-semantic-conventions/blob/main/docs/webitel/README.md#webitel-dcctl-operation-mode) | ![Development](https://img.shields.io/badge/-development-blue) | `Required` | string | The mode in which the operation changes the coordination state. [11] | `quorum`; `forced` |
-| [`webitel.dcctl.operation.state`](https://github.com/webitel/opentelemetry-semantic-conventions/blob/main/docs/webitel/README.md#webitel-dcctl-operation-state) | ![Development](https://img.shields.io/badge/-development-blue) | `Required` | string | The state of the operation. [12] | `running`; `succeeded`; `failed` |
+| [`webitel.dcctl.operation.state`](https://github.com/webitel/opentelemetry-semantic-conventions/blob/main/docs/webitel/README.md#webitel-dcctl-operation-state) | ![Development](https://img.shields.io/badge/-development-blue) | `Required` | string | The state of the operation. [11] | `running`; `succeeded`; `failed` |
 | [`webitel.dcctl.operation.type`](https://github.com/webitel/opentelemetry-semantic-conventions/blob/main/docs/webitel/README.md#webitel-dcctl-operation-type) | ![Development](https://img.shields.io/badge/-development-blue) | `Required` | string | The type of the operation. | `switch`; `failover`; `demote` |
+| [`webitel.dcctl.operation.mode`](https://github.com/webitel/opentelemetry-semantic-conventions/blob/main/docs/webitel/README.md#webitel-dcctl-operation-mode) | ![Development](https://img.shields.io/badge/-development-blue) | `Conditionally Required` If the operation has a mode. | string | The mode in which the operation changes the coordination state. [12] | `quorum`; `forced` |
 
-**[11] `webitel.dcctl.operation.mode`:** The mode of the operation when it reaches the end state.
+**[11] `webitel.dcctl.operation.state`:** MUST be `succeeded`, `failed` or `abandoned`.
 
-**[12] `webitel.dcctl.operation.state`:** MUST be `succeeded`, `failed` or `abandoned`.
+**[12] `webitel.dcctl.operation.mode`:** The mode of the operation when it reaches the end state. Operations without a mode omit it.
 
 ---
 
