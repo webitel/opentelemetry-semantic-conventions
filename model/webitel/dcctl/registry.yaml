@@ -311,6 +311,14 @@ groups:
               value: "sync_apps"
               brief: Synchronization of managed jobs with the active datacenter.
               stability: development
+            - id: choose_state_record
+              value: "choose_state_record"
+              brief: Choice of the payload of a split state record that wins.
+              stability: development
+            - id: reseed_voter
+              value: "reseed_voter"
+              brief: Rewrite of the Consul KV of a warm standby voter from the effective state record.
+              stability: development
         stability: development
         brief: The type of the operation.
 
