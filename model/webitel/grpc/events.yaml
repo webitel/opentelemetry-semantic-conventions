@@ -1,0 +1,48 @@
+groups:
+  - id: event.webitel.grpc.tls.reload.failed
+    type: event
+    name: webitel.grpc.tls.reload.failed
+    stability: development
+    brief: >
+      This event represents a failed reload of a TLS certificate, private key
+      or CA file of a gRPC server or client.
+    note: >
+      This event MUST be recorded for every failed reload. It MUST NOT carry
+      the contents of the files.
+
+      Instrumentations SHOULD set the severity to WARN (severity number 13)
+      when recording this event.
+    attributes:
+      - ref: error.type
+        requirement_level: required
+      - ref: file.path
+        requirement_level: required
+        brief: The path of the file that could not be loaded.
+        note: >
+          When the certificate and the private key do not form a valid pair,
+          this MUST be the path of the certificate file.
+        examples: ["/etc/webitel/tls/server.crt"]
+
+  - id: event.webitel.grpc.resolver.updated
+    type: event
+    name: webitel.grpc.resolver.updated
+    stability: development
+    brief: >
+      This event represents a change of the endpoints a gRPC client resolved
+      from service discovery.
+    note: >
+      This event MUST be recorded for the first update the resolver passes
+      to the client and for every later update that changes the set of
+      endpoints, including a change to an empty set. An update with the same
+      endpoints as the previous one MUST NOT be recorded.
+
+      Instrumentations SHOULD set the severity to INFO (severity number 9)
+      when recording this event, and to WARN (severity number 13) when
+      `webitel.grpc.resolver.endpoint.count` is 0.
+    attributes:
+      - ref: service.peer.name
+        requirement_level: required
+        brief: The name of the service the client resolves.
+        examples: ["im-account"]
+      - ref: webitel.grpc.resolver.endpoint.count
+        requirement_level: required

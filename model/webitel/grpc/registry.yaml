@@ -1,0 +1,14 @@
+groups:
+  - id: registry.webitel.grpc
+    type: attribute_group
+    display_name: Webitel gRPC Attributes
+    brief: Attributes describing gRPC clients.
+    attributes:
+      - id: webitel.grpc.resolver.endpoint.count
+        type: int
+        stability: development
+        brief: The number of endpoints in a resolver update.
+        note: >
+          Instances left out because they have no endpoint the client can use
+          MUST NOT be counted.
+        examples: [0, 3]
