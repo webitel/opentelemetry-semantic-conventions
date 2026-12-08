@@ -11,6 +11,8 @@
 
 | Name | Stability | Description |
 | --- | --- | --- |
+| [`webitel.grpc.resolver.updated`](https://github.com/webitel/opentelemetry-semantic-conventions/blob/main/docs/webitel/events.md#webitelgrpcresolverupdated) | ![Development](https://img.shields.io/badge/-development-blue) | This event represents a change of the endpoints a gRPC client resolved from service discovery. |
+| [`webitel.grpc.tls.reload.failed`](https://github.com/webitel/opentelemetry-semantic-conventions/blob/main/docs/webitel/events.md#webitelgrpctlsreloadfailed) | ![Development](https://img.shields.io/badge/-development-blue) | This event represents a failed reload of a TLS certificate, private key or CA file of a gRPC server or client. |
 | [`webitel.outbox.relay.failed`](https://github.com/webitel/opentelemetry-semantic-conventions/blob/main/docs/webitel/events.md#webiteloutboxrelayfailed) | ![Development](https://img.shields.io/badge/-development-blue) | This event represents a failed attempt of the outbox relay to publish an outbox event to the broker. |
 
 ## Metrics
@@ -72,16 +74,17 @@ Attributes defined in the `webitel` namespace. Application developers are encour
 | <a id="webitel-dcctl-voter-name">`webitel.dcctl.voter.name`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The name of the voter. [6] | `dc_a`; `dc_b`; `arbiter`; `consul` |
 | <a id="webitel-dcctl-voter-state">`webitel.dcctl.voter.state`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The state of the voter. | `ok`; `unreachable`; `uninitialized` |
 | <a id="webitel-domain-id">`webitel.domain.id`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The ID of the domain (tenant) the operation belongs to. [7] | `1`; `42` |
-| <a id="webitel-health-check-group">`webitel.health.check.group`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The group of the health check, which determines how a failure of the check affects the readiness of the node. [8] | `liveness`; `critical`; `informational` |
-| <a id="webitel-health-check-name">`webitel.health.check.name`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The name that tells apart health checks of the same system. [9] | `whatsapp`; `standby` |
-| <a id="webitel-health-check-state">`webitel.health.check.state`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The state of the health check. [10] | `ok`; `fail`; `unknown` |
-| <a id="webitel-health-check-system">`webitel.health.check.system`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The system the health check probes. [11] | `postgresql`; `redis`; `rabbitmq` |
-| <a id="webitel-health-state">`webitel.health.state`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The readiness state of the node. [12] | `ready`; `degraded`; `not_ready` |
-| <a id="webitel-kb-article-index-embedded">`webitel.kb.article.index.embedded`</a> | ![Development](https://img.shields.io/badge/-development-blue) | boolean | Whether the article version was embedded for vector search. [13] | `true`; `false` |
-| <a id="webitel-kb-article-index-state">`webitel.kb.article.index.state`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The state of the index of an article. [14] | `pending`; `indexing`; `indexed` |
+| <a id="webitel-grpc-resolver-endpoint-count">`webitel.grpc.resolver.endpoint.count`</a> | ![Development](https://img.shields.io/badge/-development-blue) | int | The number of endpoints in a resolver update. [8] | `0`; `3` |
+| <a id="webitel-health-check-group">`webitel.health.check.group`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The group of the health check, which determines how a failure of the check affects the readiness of the node. [9] | `liveness`; `critical`; `informational` |
+| <a id="webitel-health-check-name">`webitel.health.check.name`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The name that tells apart health checks of the same system. [10] | `whatsapp`; `standby` |
+| <a id="webitel-health-check-state">`webitel.health.check.state`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The state of the health check. [11] | `ok`; `fail`; `unknown` |
+| <a id="webitel-health-check-system">`webitel.health.check.system`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The system the health check probes. [12] | `postgresql`; `redis`; `rabbitmq` |
+| <a id="webitel-health-state">`webitel.health.state`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The readiness state of the node. [13] | `ready`; `degraded`; `not_ready` |
+| <a id="webitel-kb-article-index-embedded">`webitel.kb.article.index.embedded`</a> | ![Development](https://img.shields.io/badge/-development-blue) | boolean | Whether the article version was embedded for vector search. [14] | `true`; `false` |
+| <a id="webitel-kb-article-index-state">`webitel.kb.article.index.state`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The state of the index of an article. [15] | `pending`; `indexing`; `indexed` |
 | <a id="webitel-kb-rerank-model">`webitel.kb.rerank.model`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The name of the model a rerank request is made to, as named by the provider. | `rerank-v3.5`; `bge-reranker-v2-m3` |
 | <a id="webitel-kb-rerank-provider">`webitel.kb.rerank.provider`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The name of the rerank provider. | `cohere`; `bge-reranker` |
-| <a id="webitel-outbox-relay-state">`webitel.outbox.relay.state`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The state of the node in the outbox relay. [15] | `leader`; `follower` |
+| <a id="webitel-outbox-relay-state">`webitel.outbox.relay.state`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The state of the node in the outbox relay. [16] | `leader`; `follower` |
 
 **[1] `webitel.datacenter.name`:** The value MUST be the name of the datacenter as the deployment is configured with it.
 
@@ -97,21 +100,23 @@ Attributes defined in the `webitel` namespace. Application developers are encour
 
 **[7] `webitel.domain.id`:** The value MUST be the decimal domain ID taken from a verified authorization context, never from client input. It is propagated in W3C baggage under the same key.
 
-**[8] `webitel.health.check.group`:** The group is assigned when the check is registered. A check of shared infrastructure SHOULD NOT be assigned to `critical`.
+**[8] `webitel.grpc.resolver.endpoint.count`:** Instances left out because they have no endpoint the client can use MUST NOT be counted.
 
-**[9] `webitel.health.check.name`:** Instrumentations SHOULD set the name only when a node runs more than one check of the same `webitel.health.check.system`. The value MUST be static: it MUST NOT contain a host, an address, a tenant or any other value that varies at runtime.
+**[9] `webitel.health.check.group`:** The group is assigned when the check is registered. A check of shared infrastructure SHOULD NOT be assigned to `critical`.
 
-**[10] `webitel.health.check.state`:** A check MUST move to `fail` only after several consecutive failures, and MUST move to `ok` on the first success.
+**[10] `webitel.health.check.name`:** Instrumentations SHOULD set the name only when a node runs more than one check of the same `webitel.health.check.system`. The value MUST be static: it MUST NOT contain a host, an address, a tenant or any other value that varies at runtime.
 
-**[11] `webitel.health.check.system`:** A health check is a probe that the node runs in the background on its own schedule; its last result is cached. Reading a health check metric MUST NOT trigger a run of the check. A system that has a value in `db.system.name`, `messaging.system` or `rpc.system.name` MUST use that value. A check of a listener of the node itself SHOULD use the protocol of the listener, such as `grpc` or `http`. A custom value MUST be of low cardinality.
+**[11] `webitel.health.check.state`:** A check MUST move to `fail` only after several consecutive failures, and MUST move to `ok` on the first success.
 
-**[12] `webitel.health.state`:** The node MUST be `not_ready` before any check has passed, while a `liveness` or `critical` check fails, and while the node shuts down.
+**[12] `webitel.health.check.system`:** A health check is a probe that the node runs in the background on its own schedule; its last result is cached. Reading a health check metric MUST NOT trigger a run of the check. A system that has a value in `db.system.name`, `messaging.system` or `rpc.system.name` MUST use that value. A check of a listener of the node itself SHOULD use the protocol of the listener, such as `grpc` or `http`. A custom value MUST be of low cardinality.
 
-**[13] `webitel.kb.article.index.embedded`:** `false` for a space without vector search, where a version is only indexed for full-text search.
+**[13] `webitel.health.state`:** The node MUST be `not_ready` before any check has passed, while a `liveness` or `critical` check fails, and while the node shuts down.
 
-**[14] `webitel.kb.article.index.state`:** The state is that of the latest version of the article.
+**[14] `webitel.kb.article.index.embedded`:** `false` for a space without vector search, where a version is only indexed for full-text search.
 
-**[15] `webitel.outbox.relay.state`:** Only the node that holds the relay lock MUST be in the `leader` state.
+**[15] `webitel.kb.article.index.state`:** The state is that of the latest version of the article.
+
+**[16] `webitel.outbox.relay.state`:** Only the node that holds the relay lock MUST be in the `leader` state.
 
 ---
 

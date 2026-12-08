@@ -5,17 +5,41 @@
 
 | Name | Stability | Description |
 | --- | --- | --- |
+| [`webitel.grpc.resolver.updated`](#webitelgrpcresolverupdated) | ![Development](https://img.shields.io/badge/-development-blue) | This event represents a change of the endpoints a gRPC client resolved from service discovery. |
+| [`webitel.grpc.tls.reload.failed`](#webitelgrpctlsreloadfailed) | ![Development](https://img.shields.io/badge/-development-blue) | This event represents a failed reload of a TLS certificate, private key or CA file of a gRPC server or client. |
 | [`webitel.outbox.relay.failed`](#webiteloutboxrelayfailed) | ![Development](https://img.shields.io/badge/-development-blue) | This event represents a failed attempt of the outbox relay to publish an outbox event to the broker. |
 
-## `webitel.outbox.relay.failed`
+## `webitel.grpc.resolver.updated`
 
 **Status:** ![Development](https://img.shields.io/badge/-development-blue)
 
-**Event name:** MUST be `webitel.outbox.relay.failed`.
+**Event name:** MUST be `webitel.grpc.resolver.updated`.
 
-This event represents a failed attempt of the outbox relay to publish an outbox event to the broker.
+This event represents a change of the endpoints a gRPC client resolved from service discovery.
 
-This event MUST be recorded once for every failed attempt, including the last one before the outbox event is moved to the poison queue.
+This event MUST be recorded for the first update the resolver passes to the client and for every later update that changes the set of endpoints, including a change to an empty set. An update with the same endpoints as the previous one MUST NOT be recorded.
+Instrumentations SHOULD set the severity to INFO (severity number 9) when recording this event, and to WARN (severity number 13) when `webitel.grpc.resolver.endpoint.count` is 0.
+
+**Requirement Level:** `Recommended`
+
+**Attributes:**
+
+| Key | Stability | [Requirement Level](https://opentelemetry.io/docs/specs/semconv/general/attribute-requirement-level/) | Value Type | Description | Example Values |
+| --- | --- | --- | --- | --- | --- |
+| [`service.peer.name`](https://github.com/open-telemetry/semantic-conventions/blob/v1.43.0/docs/registry/attributes/service.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Required` | string | The name of the service the client resolves. | `im-account` |
+| [`webitel.grpc.resolver.endpoint.count`](https://github.com/webitel/opentelemetry-semantic-conventions/blob/main/docs/webitel/README.md#webitel-grpc-resolver-endpoint-count) | ![Development](https://img.shields.io/badge/-development-blue) | `Required` | int | The number of endpoints in a resolver update. [1] | `0`; `3` |
+
+**[1] `webitel.grpc.resolver.endpoint.count`:** Instances left out because they have no endpoint the client can use MUST NOT be counted.
+
+## `webitel.grpc.tls.reload.failed`
+
+**Status:** ![Development](https://img.shields.io/badge/-development-blue)
+
+**Event name:** MUST be `webitel.grpc.tls.reload.failed`.
+
+This event represents a failed reload of a TLS certificate, private key or CA file of a gRPC server or client.
+
+This event MUST be recorded for every failed reload. It MUST NOT carry the contents of the files.
 Instrumentations SHOULD set the severity to WARN (severity number 13) when recording this event.
 
 **Requirement Level:** `Recommended`
@@ -24,10 +48,10 @@ Instrumentations SHOULD set the severity to WARN (severity number 13) when recor
 
 | Key | Stability | [Requirement Level](https://opentelemetry.io/docs/specs/semconv/general/attribute-requirement-level/) | Value Type | Description | Example Values |
 | --- | --- | --- | --- | --- | --- |
-| [`error.type`](https://github.com/open-telemetry/semantic-conventions/blob/v1.43.0/docs/registry/attributes/error.md) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Required` | string | Describes a class of error the operation ended with. [1] | `timeout`; `java.net.UnknownHostException`; `server_certificate_invalid`; `500` |
-| [`messaging.destination.name`](https://github.com/open-telemetry/semantic-conventions/blob/v1.43.0/docs/registry/attributes/messaging.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | The message destination name [2] | `MyQueue`; `MyTopic` |
+| [`error.type`](https://github.com/open-telemetry/semantic-conventions/blob/v1.43.0/docs/registry/attributes/error.md) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Required` | string | Describes a class of error the operation ended with. [2] | `timeout`; `java.net.UnknownHostException`; `server_certificate_invalid`; `500` |
+| [`file.path`](https://github.com/open-telemetry/semantic-conventions/blob/v1.43.0/docs/registry/attributes/file.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Required` | string | The path of the file that could not be loaded. [3] | `/etc/webitel/tls/server.crt` |
 
-**[1] `error.type`:** The `error.type` SHOULD be predictable, and SHOULD have low cardinality.
+**[2] `error.type`:** The `error.type` SHOULD be predictable, and SHOULD have low cardinality.
 
 When `error.type` is set to a type (e.g., an exception type), its
 canonical class name identifying the type within the artifact SHOULD be used.
@@ -53,7 +77,63 @@ it's RECOMMENDED to:
 - Use a domain-specific attribute
 - Set `error.type` to capture all errors, regardless of whether they are defined within the domain-specific set or not.
 
-**[2] `messaging.destination.name`:** Destination name SHOULD uniquely identify a specific queue, topic or other entity within the broker. If
+**[3] `file.path`:** When the certificate and the private key do not form a valid pair, this MUST be the path of the certificate file.
+
+---
+
+`error.type` has the following list of well-known values. If one of them applies, then the respective value MUST be used; otherwise, a custom value MAY be used.
+
+| Value | Description | Stability |
+| --- | --- | --- |
+| `_OTHER` | A fallback error value to be used when the instrumentation doesn't define a custom value. | ![Stable](https://img.shields.io/badge/-stable-lightgreen) |
+
+## `webitel.outbox.relay.failed`
+
+**Status:** ![Development](https://img.shields.io/badge/-development-blue)
+
+**Event name:** MUST be `webitel.outbox.relay.failed`.
+
+This event represents a failed attempt of the outbox relay to publish an outbox event to the broker.
+
+This event MUST be recorded once for every failed attempt, including the last one before the outbox event is moved to the poison queue.
+Instrumentations SHOULD set the severity to WARN (severity number 13) when recording this event.
+
+**Requirement Level:** `Recommended`
+
+**Attributes:**
+
+| Key | Stability | [Requirement Level](https://opentelemetry.io/docs/specs/semconv/general/attribute-requirement-level/) | Value Type | Description | Example Values |
+| --- | --- | --- | --- | --- | --- |
+| [`error.type`](https://github.com/open-telemetry/semantic-conventions/blob/v1.43.0/docs/registry/attributes/error.md) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Required` | string | Describes a class of error the operation ended with. [4] | `timeout`; `java.net.UnknownHostException`; `server_certificate_invalid`; `500` |
+| [`messaging.destination.name`](https://github.com/open-telemetry/semantic-conventions/blob/v1.43.0/docs/registry/attributes/messaging.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | The message destination name [5] | `MyQueue`; `MyTopic` |
+
+**[4] `error.type`:** The `error.type` SHOULD be predictable, and SHOULD have low cardinality.
+
+When `error.type` is set to a type (e.g., an exception type), its
+canonical class name identifying the type within the artifact SHOULD be used.
+
+If the recorded error type is a wrapper that is not meaningful for
+failure classification, instrumentation MAY use the type of the inner
+error instead. For example, in Go, errors created with `fmt.Errorf`
+using `%w` MAY be unwrapped when the wrapper type does not help
+classify the failure.
+
+Instrumentations SHOULD document the list of errors they report.
+
+The cardinality of `error.type` within one instrumentation library SHOULD be low.
+Telemetry consumers that aggregate data from multiple instrumentation libraries and applications
+should be prepared for `error.type` to have high cardinality at query time when no
+additional filters are applied.
+
+If the operation has completed successfully, instrumentations SHOULD NOT set `error.type`.
+
+If a specific domain defines its own set of error identifiers (such as HTTP or RPC status codes),
+it's RECOMMENDED to:
+
+- Use a domain-specific attribute
+- Set `error.type` to capture all errors, regardless of whether they are defined within the domain-specific set or not.
+
+**[5] `messaging.destination.name`:** Destination name SHOULD uniquely identify a specific queue, topic or other entity within the broker. If
 the broker doesn't have such notion, the destination name SHOULD uniquely identify the broker.
 
 ---
