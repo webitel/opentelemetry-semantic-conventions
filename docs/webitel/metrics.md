@@ -269,12 +269,14 @@
 
 | Value | Description | Stability |
 | --- | --- | --- |
+| `choose_state_record` | Choice of the payload of a split state record that wins. | ![Development](https://img.shields.io/badge/-development-blue) |
 | `demote` | Demotion of the database of a datacenter to a standby. | ![Development](https://img.shields.io/badge/-development-blue) |
 | `failover` | Forced switch of the active datacenter. | ![Development](https://img.shields.io/badge/-development-blue) |
 | `initialize` | Initialization of the coordination state. | ![Development](https://img.shields.io/badge/-development-blue) |
 | `initialize_arbiter` | Initialization of the arbiter. | ![Development](https://img.shields.io/badge/-development-blue) |
 | `mark_recovered` | Removal of a datacenter from the datacenters that need recovery. | ![Development](https://img.shields.io/badge/-development-blue) |
 | `repoint` | Repointing of the standby database of a datacenter to the active datacenter. | ![Development](https://img.shields.io/badge/-development-blue) |
+| `reseed_voter` | Rewrite of the Consul KV of a warm standby voter from the effective state record. | ![Development](https://img.shields.io/badge/-development-blue) |
 | `resolve_conflict` | Resolution of a conflict between records of the coordination state. | ![Development](https://img.shields.io/badge/-development-blue) |
 | `switch` | Planned switch of the active datacenter. | ![Development](https://img.shields.io/badge/-development-blue) |
 | `sync_apps` | Synchronization of managed jobs with the active datacenter. | ![Development](https://img.shields.io/badge/-development-blue) |
@@ -479,12 +481,14 @@
 
 | Value | Description | Stability |
 | --- | --- | --- |
+| `choose_state_record` | Choice of the payload of a split state record that wins. | ![Development](https://img.shields.io/badge/-development-blue) |
 | `demote` | Demotion of the database of a datacenter to a standby. | ![Development](https://img.shields.io/badge/-development-blue) |
 | `failover` | Forced switch of the active datacenter. | ![Development](https://img.shields.io/badge/-development-blue) |
 | `initialize` | Initialization of the coordination state. | ![Development](https://img.shields.io/badge/-development-blue) |
 | `initialize_arbiter` | Initialization of the arbiter. | ![Development](https://img.shields.io/badge/-development-blue) |
 | `mark_recovered` | Removal of a datacenter from the datacenters that need recovery. | ![Development](https://img.shields.io/badge/-development-blue) |
 | `repoint` | Repointing of the standby database of a datacenter to the active datacenter. | ![Development](https://img.shields.io/badge/-development-blue) |
+| `reseed_voter` | Rewrite of the Consul KV of a warm standby voter from the effective state record. | ![Development](https://img.shields.io/badge/-development-blue) |
 | `resolve_conflict` | Resolution of a conflict between records of the coordination state. | ![Development](https://img.shields.io/badge/-development-blue) |
 | `switch` | Planned switch of the active datacenter. | ![Development](https://img.shields.io/badge/-development-blue) |
 | `sync_apps` | Synchronization of managed jobs with the active datacenter. | ![Development](https://img.shields.io/badge/-development-blue) |
