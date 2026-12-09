@@ -252,8 +252,9 @@ groups:
         requirement_level: required
         note: "MUST be `succeeded`, `failed` or `abandoned`."
       - ref: webitel.dcctl.operation.mode
-        requirement_level: required
-        note: The mode of the operation when it reaches the end state.
+        requirement_level:
+          conditionally_required: If the operation has a mode.
+        note: The mode of the operation when it reaches the end state. Operations without a mode omit it.
 
   - id: metric.webitel.dcctl.step.duration
     type: metric
