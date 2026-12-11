@@ -22,3 +22,49 @@ groups:
           When the certificate and the private key do not form a valid pair,
           this MUST be the path of the certificate file.
         examples: ["/etc/webitel/tls/server.crt"]
+
+  - id: event.webitel.transport.proxy.updated
+    type: event
+    name: webitel.transport.proxy.updated
+    stability: development
+    brief: >
+      This event represents changed proxy settings that a client read from
+      its proxy settings file and applied.
+    note: >
+      This event MUST be recorded only when a reread of the file changes the
+      settings, after the new settings are applied. It MUST NOT carry the
+      proxy URLs, their credentials or the contents of the file.
+
+      Instrumentations SHOULD set the severity to INFO (severity number 9)
+      when recording this event.
+    attributes:
+      - ref: file.path
+        requirement_level: required
+        brief: The path of the proxy settings file.
+        examples: ["/etc/webitel/proxy.yaml"]
+
+  - id: event.webitel.transport.proxy.reload.failed
+    type: event
+    name: webitel.transport.proxy.reload.failed
+    stability: development
+    brief: >
+      This event represents a failed reread of the proxy settings file of a
+      client.
+    note: >
+      This event MUST be recorded for every failed reread after the client
+      started. The previous settings stay in effect. It MUST NOT carry the
+      proxy URLs, their credentials or the contents of the file.
+
+      Instrumentations SHOULD set the severity to WARN (severity number 13)
+      when recording this event.
+    attributes:
+      - ref: error.type
+        requirement_level: required
+        note: >
+          The value SHOULD be `read` when the file cannot be read, `yaml` when
+          it is not valid YAML, `invalid_proxy_url` when a proxy URL is
+          invalid and `invalid_no_proxy` when the `no_proxy` value is invalid.
+      - ref: file.path
+        requirement_level: required
+        brief: The path of the proxy settings file.
+        examples: ["/etc/webitel/proxy.yaml"]
