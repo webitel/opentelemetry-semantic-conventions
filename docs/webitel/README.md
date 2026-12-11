@@ -12,8 +12,10 @@
 | Name | Stability | Description |
 | --- | --- | --- |
 | [`webitel.grpc.resolver.updated`](https://github.com/webitel/opentelemetry-semantic-conventions/blob/main/docs/webitel/events.md#webitelgrpcresolverupdated) | ![Development](https://img.shields.io/badge/-development-blue) | This event represents a change of the endpoints a gRPC client resolved from service discovery. |
-| [`webitel.grpc.tls.reload.failed`](https://github.com/webitel/opentelemetry-semantic-conventions/blob/main/docs/webitel/events.md#webitelgrpctlsreloadfailed) | ![Development](https://img.shields.io/badge/-development-blue) | This event represents a failed reload of a TLS certificate, private key or CA file of a gRPC server or client. |
 | [`webitel.outbox.relay.failed`](https://github.com/webitel/opentelemetry-semantic-conventions/blob/main/docs/webitel/events.md#webiteloutboxrelayfailed) | ![Development](https://img.shields.io/badge/-development-blue) | This event represents a failed attempt of the outbox relay to publish an outbox event to the broker. |
+| [`webitel.transport.proxy.reload.failed`](https://github.com/webitel/opentelemetry-semantic-conventions/blob/main/docs/webitel/events.md#webiteltransportproxyreloadfailed) | ![Development](https://img.shields.io/badge/-development-blue) | This event represents a failed reread of the proxy settings file of a client. |
+| [`webitel.transport.proxy.updated`](https://github.com/webitel/opentelemetry-semantic-conventions/blob/main/docs/webitel/events.md#webiteltransportproxyupdated) | ![Development](https://img.shields.io/badge/-development-blue) | This event represents changed proxy settings that a client read from its proxy settings file and applied. |
+| [`webitel.transport.tls.reload.failed`](https://github.com/webitel/opentelemetry-semantic-conventions/blob/main/docs/webitel/events.md#webiteltransporttlsreloadfailed) | ![Development](https://img.shields.io/badge/-development-blue) | This event represents a failed reload of a TLS certificate, private key or CA file of a gRPC or HTTP server or client. |
 
 ## Metrics
 
