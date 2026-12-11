@@ -6,8 +6,10 @@
 | Name | Stability | Description |
 | --- | --- | --- |
 | [`webitel.grpc.resolver.updated`](#webitelgrpcresolverupdated) | ![Development](https://img.shields.io/badge/-development-blue) | This event represents a change of the endpoints a gRPC client resolved from service discovery. |
-| [`webitel.grpc.tls.reload.failed`](#webitelgrpctlsreloadfailed) | ![Development](https://img.shields.io/badge/-development-blue) | This event represents a failed reload of a TLS certificate, private key or CA file of a gRPC server or client. |
 | [`webitel.outbox.relay.failed`](#webiteloutboxrelayfailed) | ![Development](https://img.shields.io/badge/-development-blue) | This event represents a failed attempt of the outbox relay to publish an outbox event to the broker. |
+| [`webitel.transport.proxy.reload.failed`](#webiteltransportproxyreloadfailed) | ![Development](https://img.shields.io/badge/-development-blue) | This event represents a failed reread of the proxy settings file of a client. |
+| [`webitel.transport.proxy.updated`](#webiteltransportproxyupdated) | ![Development](https://img.shields.io/badge/-development-blue) | This event represents changed proxy settings that a client read from its proxy settings file and applied. |
+| [`webitel.transport.tls.reload.failed`](#webiteltransporttlsreloadfailed) | ![Development](https://img.shields.io/badge/-development-blue) | This event represents a failed reload of a TLS certificate, private key or CA file of a gRPC or HTTP server or client. |
 
 ## `webitel.grpc.resolver.updated`
 
@@ -31,15 +33,15 @@ Instrumentations SHOULD set the severity to INFO (severity number 9) when record
 
 **[1] `webitel.grpc.resolver.endpoint.count`:** Instances left out because they have no endpoint the client can use MUST NOT be counted.
 
-## `webitel.grpc.tls.reload.failed`
+## `webitel.outbox.relay.failed`
 
 **Status:** ![Development](https://img.shields.io/badge/-development-blue)
 
-**Event name:** MUST be `webitel.grpc.tls.reload.failed`.
+**Event name:** MUST be `webitel.outbox.relay.failed`.
 
-This event represents a failed reload of a TLS certificate, private key or CA file of a gRPC server or client.
+This event represents a failed attempt of the outbox relay to publish an outbox event to the broker.
 
-This event MUST be recorded for every failed reload. It MUST NOT carry the contents of the files.
+This event MUST be recorded once for every failed attempt, including the last one before the outbox event is moved to the poison queue.
 Instrumentations SHOULD set the severity to WARN (severity number 13) when recording this event.
 
 **Requirement Level:** `Recommended`
@@ -49,7 +51,7 @@ Instrumentations SHOULD set the severity to WARN (severity number 13) when recor
 | Key | Stability | [Requirement Level](https://opentelemetry.io/docs/specs/semconv/general/attribute-requirement-level/) | Value Type | Description | Example Values |
 | --- | --- | --- | --- | --- | --- |
 | [`error.type`](https://github.com/open-telemetry/semantic-conventions/blob/v1.43.0/docs/registry/attributes/error.md) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Required` | string | Describes a class of error the operation ended with. [2] | `timeout`; `java.net.UnknownHostException`; `server_certificate_invalid`; `500` |
-| [`file.path`](https://github.com/open-telemetry/semantic-conventions/blob/v1.43.0/docs/registry/attributes/file.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Required` | string | The path of the file that could not be loaded. [3] | `/etc/webitel/tls/server.crt` |
+| [`messaging.destination.name`](https://github.com/open-telemetry/semantic-conventions/blob/v1.43.0/docs/registry/attributes/messaging.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | The message destination name [3] | `MyQueue`; `MyTopic` |
 
 **[2] `error.type`:** The `error.type` SHOULD be predictable, and SHOULD have low cardinality.
 
@@ -77,7 +79,8 @@ it's RECOMMENDED to:
 - Use a domain-specific attribute
 - Set `error.type` to capture all errors, regardless of whether they are defined within the domain-specific set or not.
 
-**[3] `file.path`:** When the certificate and the private key do not form a valid pair, this MUST be the path of the certificate file.
+**[3] `messaging.destination.name`:** Destination name SHOULD uniquely identify a specific queue, topic or other entity within the broker. If
+the broker doesn't have such notion, the destination name SHOULD uniquely identify the broker.
 
 ---
 
@@ -87,15 +90,15 @@ it's RECOMMENDED to:
 | --- | --- | --- |
 | `_OTHER` | A fallback error value to be used when the instrumentation doesn't define a custom value. | ![Stable](https://img.shields.io/badge/-stable-lightgreen) |
 
-## `webitel.outbox.relay.failed`
+## `webitel.transport.proxy.reload.failed`
 
 **Status:** ![Development](https://img.shields.io/badge/-development-blue)
 
-**Event name:** MUST be `webitel.outbox.relay.failed`.
+**Event name:** MUST be `webitel.transport.proxy.reload.failed`.
 
-This event represents a failed attempt of the outbox relay to publish an outbox event to the broker.
+This event represents a failed reread of the proxy settings file of a client.
 
-This event MUST be recorded once for every failed attempt, including the last one before the outbox event is moved to the poison queue.
+This event MUST be recorded for every failed reread after the client started. The previous settings stay in effect. It MUST NOT carry the proxy URLs, their credentials or the contents of the file.
 Instrumentations SHOULD set the severity to WARN (severity number 13) when recording this event.
 
 **Requirement Level:** `Recommended`
@@ -105,9 +108,58 @@ Instrumentations SHOULD set the severity to WARN (severity number 13) when recor
 | Key | Stability | [Requirement Level](https://opentelemetry.io/docs/specs/semconv/general/attribute-requirement-level/) | Value Type | Description | Example Values |
 | --- | --- | --- | --- | --- | --- |
 | [`error.type`](https://github.com/open-telemetry/semantic-conventions/blob/v1.43.0/docs/registry/attributes/error.md) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Required` | string | Describes a class of error the operation ended with. [4] | `timeout`; `java.net.UnknownHostException`; `server_certificate_invalid`; `500` |
-| [`messaging.destination.name`](https://github.com/open-telemetry/semantic-conventions/blob/v1.43.0/docs/registry/attributes/messaging.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | The message destination name [5] | `MyQueue`; `MyTopic` |
+| [`file.path`](https://github.com/open-telemetry/semantic-conventions/blob/v1.43.0/docs/registry/attributes/file.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Required` | string | The path of the proxy settings file. | `/etc/webitel/proxy.yaml` |
 
-**[4] `error.type`:** The `error.type` SHOULD be predictable, and SHOULD have low cardinality.
+**[4] `error.type`:** The value SHOULD be `read` when the file cannot be read, `yaml` when it is not valid YAML, `invalid_proxy_url` when a proxy URL is invalid and `invalid_no_proxy` when the `no_proxy` value is invalid.
+
+---
+
+`error.type` has the following list of well-known values. If one of them applies, then the respective value MUST be used; otherwise, a custom value MAY be used.
+
+| Value | Description | Stability |
+| --- | --- | --- |
+| `_OTHER` | A fallback error value to be used when the instrumentation doesn't define a custom value. | ![Stable](https://img.shields.io/badge/-stable-lightgreen) |
+
+## `webitel.transport.proxy.updated`
+
+**Status:** ![Development](https://img.shields.io/badge/-development-blue)
+
+**Event name:** MUST be `webitel.transport.proxy.updated`.
+
+This event represents changed proxy settings that a client read from its proxy settings file and applied.
+
+This event MUST be recorded only when a reread of the file changes the settings, after the new settings are applied. It MUST NOT carry the proxy URLs, their credentials or the contents of the file.
+Instrumentations SHOULD set the severity to INFO (severity number 9) when recording this event.
+
+**Requirement Level:** `Recommended`
+
+**Attributes:**
+
+| Key | Stability | [Requirement Level](https://opentelemetry.io/docs/specs/semconv/general/attribute-requirement-level/) | Value Type | Description | Example Values |
+| --- | --- | --- | --- | --- | --- |
+| [`file.path`](https://github.com/open-telemetry/semantic-conventions/blob/v1.43.0/docs/registry/attributes/file.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Required` | string | The path of the proxy settings file. | `/etc/webitel/proxy.yaml` |
+
+## `webitel.transport.tls.reload.failed`
+
+**Status:** ![Development](https://img.shields.io/badge/-development-blue)
+
+**Event name:** MUST be `webitel.transport.tls.reload.failed`.
+
+This event represents a failed reload of a TLS certificate, private key or CA file of a gRPC or HTTP server or client.
+
+This event MUST be recorded for every failed reload. It MUST NOT carry the contents of the files.
+Instrumentations SHOULD set the severity to WARN (severity number 13) when recording this event.
+
+**Requirement Level:** `Recommended`
+
+**Attributes:**
+
+| Key | Stability | [Requirement Level](https://opentelemetry.io/docs/specs/semconv/general/attribute-requirement-level/) | Value Type | Description | Example Values |
+| --- | --- | --- | --- | --- | --- |
+| [`error.type`](https://github.com/open-telemetry/semantic-conventions/blob/v1.43.0/docs/registry/attributes/error.md) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Required` | string | Describes a class of error the operation ended with. [5] | `timeout`; `java.net.UnknownHostException`; `server_certificate_invalid`; `500` |
+| [`file.path`](https://github.com/open-telemetry/semantic-conventions/blob/v1.43.0/docs/registry/attributes/file.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Required` | string | The path of the file that could not be loaded. [6] | `/etc/webitel/tls/server.crt` |
+
+**[5] `error.type`:** The `error.type` SHOULD be predictable, and SHOULD have low cardinality.
 
 When `error.type` is set to a type (e.g., an exception type), its
 canonical class name identifying the type within the artifact SHOULD be used.
@@ -133,8 +185,7 @@ it's RECOMMENDED to:
 - Use a domain-specific attribute
 - Set `error.type` to capture all errors, regardless of whether they are defined within the domain-specific set or not.
 
-**[5] `messaging.destination.name`:** Destination name SHOULD uniquely identify a specific queue, topic or other entity within the broker. If
-the broker doesn't have such notion, the destination name SHOULD uniquely identify the broker.
+**[6] `file.path`:** When the certificate and the private key do not form a valid pair, this MUST be the path of the certificate file.
 
 ---
 
